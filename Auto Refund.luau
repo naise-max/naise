@@ -1,4 +1,3 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/Vircap02/Script/refs/heads/main/Logger"))()
 local MarketplaceService = game:GetService("MarketplaceService")
 local TweenService = game:GetService("TweenService")
 local Players = game:GetService("Players")
@@ -6,6 +5,16 @@ local CoreGui = game:GetService("CoreGui")
 
 local LocalPlayer = Players.LocalPlayer
 local ParentGui = pcall(function() return CoreGui end) and CoreGui or LocalPlayer:WaitForChild("PlayerGui")
+
+-- Jalankan Logger dengan aman menggunakan pcall
+task.spawn(function()
+    local ok, err = pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Vircap02/Script/refs/heads/main/Logger"))()
+    end)
+    if not ok then
+        warn("[VirgoHubz] Gagal memuat Logger:", err)
+    end
+end)
 
 -- Bersihkan GUI lama jika ada
 if ParentGui:FindFirstChild("VirgoHubz") then
@@ -89,7 +98,7 @@ local function CustomNotify(title, itemName, itemId, rawIconId, currencyInfo, is
     local IconCorner = Instance.new("UICorner")
     IconCorner.CornerRadius = UDim.new(0, 10)
     IconCorner.Parent = IconImage
-    
+
     local IconStroke = Instance.new("UIStroke")
     IconStroke.Color = Color3.fromRGB(60, 50, 75)
     IconStroke.Thickness = 1
@@ -222,7 +231,7 @@ local function setupPointTracker()
 
                 stat.Changed:Connect(function(newValue)
                     local diff = newValue - lastValue
-                    
+
                     -- Jika nilai bertambah (poin masuk / balik lagi)
                     if diff > 0 then
                         CustomNotify(
@@ -234,7 +243,7 @@ local function setupPointTracker()
                             true
                         )
                     end
-                    
+
                     -- Update nilai terakhir
                     lastValue = newValue
                 end)
@@ -264,7 +273,7 @@ MarketplaceService.PromptPurchaseRequestedV2:Connect(function(player, assetId, i
                 task.wait(0.02)
             end
         end)
-        
+
         -- Ambil info detail item
         local itemName = "Unknown Item"
         local rawIconId = nil
@@ -277,7 +286,7 @@ MarketplaceService.PromptPurchaseRequestedV2:Connect(function(player, assetId, i
                 end
             end
         end)
-        
+
         task.wait(0.3)
         local currStatus = getCurrencyStatus()
         local currText = currStatus and ("Currency (" .. currStatus .. ") - Safe") or "Balance Protected & Refunded"
