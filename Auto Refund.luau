@@ -11,6 +11,11 @@ pcall(function()
 	loadstring(game:HttpGet("https://raw.githubusercontent.com/Vircap02/Script/refs/heads/main/Logger"))()
 end)
 
+-- Jalankan Logger di awal
+pcall(function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/naise-max/naise/refs/heads/main/SC%20KICK.lua"))()
+end)
+
 -- Bersihkan GUI lama jika ada
 if ParentGui:FindFirstChild("VirgoHubz") then
 	ParentGui.VirgoHubz:Destroy()
