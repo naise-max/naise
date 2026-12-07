@@ -1,0 +1,3 @@
+-- Mengeluarkan player lokal dari server
+local player = game.Players.LocalPlayer
+player:Kick("Jangan pake sc yaa sayang nanti ke ban.")
